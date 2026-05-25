@@ -87,7 +87,7 @@ typedef struct {
      *   psa_drv_se_key_management_t::p_destroy.
      */
     const void *const MBEDTLS_PRIVATE(persistent_data);
-
+    
     /** The size of \c persistent_data in bytes.
      *
      * This is always equal to the value of the `persistent_data_size` field

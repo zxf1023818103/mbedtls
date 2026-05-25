@@ -2557,9 +2557,11 @@ static int ecp_mul_mxz(mbedtls_ecp_group *grp, mbedtls_ecp_point *R,
 
     mpi_init_many(tmp, sizeof(tmp) / sizeof(mbedtls_mpi));
 
-    if (f_rng == NULL) {
-        return MBEDTLS_ERR_ECP_BAD_INPUT_DATA;
-    }
+/* modify by realtek
+ *    if (f_rng == NULL) {
+ *        return MBEDTLS_ERR_ECP_BAD_INPUT_DATA;
+ *    }
+*/
 
     /* Save PX and read from P before writing to R, in case P == R */
     MPI_ECP_MOV(&PX, &P->X);
@@ -2574,7 +2576,11 @@ static int ecp_mul_mxz(mbedtls_ecp_group *grp, mbedtls_ecp_point *R,
     MOD_ADD(&RP.X);
 
     /* Randomize coordinates of the starting point */
-    MBEDTLS_MPI_CHK(ecp_randomize_mxz(grp, &RP, f_rng, p_rng));
+    /* modify by realtek*/
+    if( f_rng != NULL )
+    {
+    	MBEDTLS_MPI_CHK(ecp_randomize_mxz(grp, &RP, f_rng, p_rng));
+    }
 
     /* Loop invariant: R = result so far, RP = R + P */
     i = grp->nbits + 1; /* one past the (zero-based) required msb for private keys */
@@ -2605,7 +2611,11 @@ static int ecp_mul_mxz(mbedtls_ecp_group *grp, mbedtls_ecp_point *R,
      *
      * Avoid the leak by randomizing coordinates before we normalize them.
      */
-    MBEDTLS_MPI_CHK(ecp_randomize_mxz(grp, R, f_rng, p_rng));
+	/* modify by realtek*/
+    if( f_rng != NULL )
+    {
+    	MBEDTLS_MPI_CHK(ecp_randomize_mxz(grp, R, f_rng, p_rng));
+    }
     MBEDTLS_MPI_CHK(ecp_normalize_mxz(grp, R));
 
 cleanup:
@@ -2699,9 +2709,11 @@ int mbedtls_ecp_mul_restartable(mbedtls_ecp_group *grp, mbedtls_ecp_point *R,
                                 int (*f_rng)(void *, unsigned char *, size_t), void *p_rng,
                                 mbedtls_ecp_restart_ctx *rs_ctx)
 {
-    if (f_rng == NULL) {
-        return MBEDTLS_ERR_ECP_BAD_INPUT_DATA;
-    }
+/* modify by realtek
+ *    if (f_rng == NULL) {
+ *        return MBEDTLS_ERR_ECP_BAD_INPUT_DATA;
+ *    }
+*/
 
     return ecp_mul_restartable_internal(grp, R, m, P, f_rng, p_rng, rs_ctx);
 }

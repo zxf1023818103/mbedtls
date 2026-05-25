@@ -40,7 +40,30 @@
 #include "md_psa.h"
 
 #include <string.h>
-
+// #if defined(MBEDTLS_VERSION_NUMBER) && (MBEDTLS_VERSION_NUMBER>=0x03010000)
+// #define mbedtls_rsa_init						_mbedtls_rsa_init
+// #define mbedtls_rsa_set_padding					_mbedtls_rsa_set_padding
+// #define mbedtls_rsa_check_pubkey				_mbedtls_rsa_check_pubkey
+// #define mbedtls_rsa_check_privkey				_mbedtls_rsa_check_privkey
+// #define mbedtls_rsa_check_pub_priv				_mbedtls_rsa_check_pub_priv
+// #define mbedtls_rsa_public						_mbedtls_rsa_public
+// #define mbedtls_rsa_private						_mbedtls_rsa_private
+// #define mbedtls_rsa_rsaes_oaep_encrypt			_mbedtls_rsa_rsaes_oaep_encrypt
+// #define mbedtls_rsa_rsaes_pkcs1_v15_encrypt		_mbedtls_rsa_rsaes_pkcs1_v15_encrypt
+// #define mbedtls_rsa_pkcs1_encrypt				_mbedtls_rsa_pkcs1_encrypt
+// #define mbedtls_rsa_rsaes_oaep_decrypt			_mbedtls_rsa_rsaes_oaep_decrypt
+// #define mbedtls_rsa_rsaes_pkcs1_v15_decrypt		_mbedtls_rsa_rsaes_pkcs1_v15_decrypt
+// #define mbedtls_rsa_pkcs1_decrypt				_mbedtls_rsa_pkcs1_decrypt
+// #define mbedtls_rsa_rsassa_pss_sign				_mbedtls_rsa_rsassa_pss_sign
+// #define mbedtls_rsa_rsassa_pkcs1_v15_sign		_mbedtls_rsa_rsassa_pkcs1_v15_sign
+// #define mbedtls_rsa_pkcs1_sign					_mbedtls_rsa_pkcs1_sign
+// #define mbedtls_rsa_rsassa_pss_verify_ext		_mbedtls_rsa_rsassa_pss_verify_ext
+// #define mbedtls_rsa_rsassa_pss_verify			_mbedtls_rsa_rsassa_pss_verify
+// #define mbedtls_rsa_rsassa_pkcs1_v15_verify		_mbedtls_rsa_rsassa_pkcs1_v15_verify
+// #define mbedtls_rsa_pkcs1_verify				_mbedtls_rsa_pkcs1_verify
+// #define mbedtls_rsa_gen_key						_mbedtls_rsa_gen_key
+// #define mbedtls_rsa_copy						_mbedtls_rsa_copy
+// #endif
 #if defined(MBEDTLS_PKCS1_V15) && !defined(__OpenBSD__) && !defined(__NetBSD__)
 #include <stdlib.h>
 #endif
@@ -2194,7 +2217,7 @@ static int rsa_rsassa_pss_sign_no_mode_check(mbedtls_rsa_context *ctx,
     p += slen;
 
     /* Generate H = Hash( M' ) */
-    ret = hash_mprime(hash, hashlen, salt, slen, p, hash_id);
+    ret = hash_mprime(hash, hashlen, salt, slen, p, (mbedtls_md_type_t)ctx->hash_id);
     if (ret != 0) {
         return ret;
     }
@@ -2205,7 +2228,7 @@ static int rsa_rsassa_pss_sign_no_mode_check(mbedtls_rsa_context *ctx,
     }
 
     /* maskedDB: Apply dbMask to DB */
-    ret = mgf_mask(sig + offset, olen - hlen - 1 - offset, p, hlen, hash_id);
+    ret = mgf_mask(sig + offset, olen - hlen - 1 - offset, p, hlen,  (mbedtls_md_type_t)ctx->hash_id);
     if (ret != 0) {
         return ret;
     }

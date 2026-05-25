@@ -553,8 +553,10 @@ int mbedtls_ctr_drbg_seed(mbedtls_ctr_drbg_context *ctx,
     ctx->p_entropy = p_entropy;
 
     if (ctx->entropy_len == 0) {
+
         ctx->entropy_len = MBEDTLS_CTR_DRBG_ENTROPY_LEN;
     }
+
     /* ctx->reseed_counter contains the desired amount of entropy to
      * grab for a nonce (see mbedtls_ctr_drbg_set_nonce_len()).
      * If it's -1, indicating that the entropy nonce length was not set
@@ -584,6 +586,7 @@ int mbedtls_ctr_drbg_seed(mbedtls_ctr_drbg_context *ctx,
                                                 nonce_len)) != 0) {
         return ret;
     }
+
     return 0;
 }
 

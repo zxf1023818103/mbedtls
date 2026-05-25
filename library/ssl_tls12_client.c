@@ -12,7 +12,7 @@
 #include "mbedtls/platform.h"
 
 #include "mbedtls/ssl.h"
-#include "ssl_client.h"
+#include "ssl_cli.h"
 #include "ssl_misc.h"
 #include "debug_internal.h"
 #include "mbedtls/error.h"

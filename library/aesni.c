@@ -23,8 +23,7 @@
 #if MBEDTLS_AESNI_HAVE_CODE == 2
 #if defined(__GNUC__)
 #include <cpuid.h>
-#elif defined(_MSC_VER)
-#include <intrin.h>
+
 #else
 #error "`__cpuid` required by MBEDTLS_AESNI_C is not supported by the compiler"
 #endif

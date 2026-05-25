@@ -171,7 +171,7 @@ typedef size_t mbedtls_mps_stored_size_t;
 typedef size_t mbedtls_mps_size_t;
 #define MBEDTLS_MPS_SIZE_MAX  (SIZE_MAX)
 
-#if MBEDTLS_MPS_STORED_SIZE_MAX > MBEDTLS_MPS_SIZE_MAX
+#if defined(MBEDTLS_MPS_STORED_SIZE_MAX) && defined(MBEDTLS_MPS_SIZE_MAX) && (MBEDTLS_MPS_STORED_SIZE_MAX > MBEDTLS_MPS_SIZE_MAX)
 #error "Misconfiguration of mbedtls_mps_size_t and mbedtls_mps_stored_size_t."
 #endif
 

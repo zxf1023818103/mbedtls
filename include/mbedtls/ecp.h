@@ -155,6 +155,7 @@ typedef struct mbedtls_ecp_curve_info {
  *                  Otherwise, \p X and \p Y are its standard (affine)
  *                  coordinates.
  */
+
 typedef struct mbedtls_ecp_point {
     mbedtls_mpi MBEDTLS_PRIVATE(X);          /*!< The X coordinate of the ECP point. */
     mbedtls_mpi MBEDTLS_PRIVATE(Y);          /*!< The Y coordinate of the ECP point. */
